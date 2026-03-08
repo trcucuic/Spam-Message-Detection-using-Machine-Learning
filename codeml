@@ -1,0 +1,40 @@
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+
+# بيانات بسيطة
+data = {
+    'message': [
+        'Congratulations you won a prize',
+        'Call me when you are free',
+        'Limited offer buy now',
+        'Let’s have dinner tonight',
+        'Claim your free reward now',
+        'Are we meeting tomorrow?'
+    ],
+    'label': ['spam', 'ham', 'spam', 'ham', 'spam', 'ham']
+}
+
+df = pd.DataFrame(data)
+
+# تحويل النص لأرقام
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(df['message'])
+
+y = df['label']
+
+# تقسيم البيانات
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# تدريب النموذج
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# اختبار
+sample = ["Free money waiting for you"]
+sample_transformed = vectorizer.transform(sample)
+
+prediction = model.predict(sample_transformed)
+
+print("Prediction:", prediction[0])
